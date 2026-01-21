@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net6.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>../../assets/V2S.Acars.Resources/icon.ico</ApplicationIcon>
+    <AssemblyName>V2S.Acars.App</AssemblyName>
+    <RootNamespace>V2S.Acars.App</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MaterialDesignThemes" Version="4.6.1" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
+    <PackageReference Include="Microsoft.FlightSimulator.SimConnect" Version="11.0.62651" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\V2S.Acars.Core\V2S.Acars.Core.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,67 @@
+<Window x:Class="V2S.Acars.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2000/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2000/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        mc:Ignorable="d"
+        Title="V2S ACARS | Virtual2Skies Alliance" Height="600" Width="400"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        WindowStartupLocation="CenterScreen">
+    
+    <Border CornerRadius="20" Background="#020617" BorderBrush="#1e293b" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Title Bar -->
+            <Border Grid.Row="0" Background="Transparent" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Grid Margin="15,10">
+                    <TextBlock Text="V2S ACARS" Foreground="#94a3b8" FontWeight="Bold" FontSize="12" VerticalAlignment="Center"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="—" Background="Transparent" BorderThickness="0" Foreground="#64748b" Click="Minimize_Click" Margin="0,0,10,0"/>
+                        <Button Content="✕" Background="Transparent" BorderThickness="0" Foreground="#ef4444" Click="Close_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Main Content -->
+            <Grid Grid.Row="1" Margin="30">
+                <StackPanel VerticalAlignment="Center">
+                    <!-- Logo Area -->
+                    <Border Width="80" Height="80" CornerRadius="40" Background="#0f172a" Margin="0,0,0,20">
+                        <TextBlock Text="✈️" FontSize="40" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    
+                    <TextBlock Text="VIRTUAL2SKIES" Foreground="White" FontSize="24" FontWeight="Black" HorizontalAlignment="Center"/>
+                    <TextBlock Text="ALLIANCE LOG-IN" Foreground="#38bdf8" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,40"/>
+
+                    <!-- Form -->
+                    <materialDesign:Card UniformCornerRadius="14" Background="#1e293b" Padding="20" Margin="0,0,0,20">
+                        <StackPanel>
+                            <TextBox materialDesign:HintAssist.Hint="Pilot ID / Callsign" 
+                                     materialDesign:TextFieldAssist.HasClearButton="True"
+                                     Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                                     Foreground="White" CaretBrush="#38bdf8"/>
+                            
+                            <PasswordBox materialDesign:HintAssist.Hint="V2S Password"
+                                         Style="{StaticResource MaterialDesignFloatingHintPasswordBox}"
+                                         Margin="0,20,0,0" Foreground="White" CaretBrush="#38bdf8"/>
+                        </StackPanel>
+                    </materialDesign:Card>
+
+                    <Button Content="START OPERATIONS" 
+                            Background="#38bdf8" BorderThickness="0" 
+                            Height="45" FontWeight="Bold"
+                            materialDesign:ButtonAssist.CornerRadius="10"
+                            Click="Login_Click"/>
+                    
+                    <TextBlock Text="Version 1.0.0 Stable" Foreground="#475569" FontSize="10" 
+                               HorizontalAlignment="Center" Margin="0,20,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
